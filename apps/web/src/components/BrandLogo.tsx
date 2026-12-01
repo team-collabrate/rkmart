@@ -3,7 +3,7 @@
  * To use the real logo, put the image in `public/` and set LOGO_SRC to its path, for example
  * '/brand-logo.png'. Nothing else needs to change.
  */
-const LOGO_SRC: string | null = null
+const LOGO_SRC: string | null = '/brand-logo.png'
 
 export function BrandLogo({ size = 44 }: { size?: number }) {
   const box = { width: size, height: size }
@@ -13,7 +13,7 @@ export function BrandLogo({ size = 44 }: { size?: number }) {
         src={LOGO_SRC}
         alt="RK Grocery"
         style={box}
-        className="shrink-0 rounded-2xl object-contain"
+        className="shrink-0 rounded-full object-contain"
       />
     )
   }
