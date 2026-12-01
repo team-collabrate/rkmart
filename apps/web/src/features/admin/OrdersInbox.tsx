@@ -102,13 +102,6 @@ export function OrdersInbox() {
         <TopBar />
         <div className="mb-4 flex h-10 items-center justify-between gap-3">
           <h1 className="min-w-0 truncate text-[2rem] leading-10">{t('admin.orders.title')}</h1>
-          <Link
-            to="/admin/orders/new"
-            aria-label={t('admin.newOrder.title')}
-            className="grid size-10 shrink-0 place-items-center rounded-full bg-brand text-paper no-underline"
-          >
-            <Plus size={22} aria-hidden="true" />
-          </Link>
         </div>
         <DayNav date={date} onChange={go} />
       </div>
@@ -215,6 +208,17 @@ export function OrdersInbox() {
           </ul>
         )}
         <p className="mt-4 truncate text-center text-xs text-mute">{t('admin.orders.refreshed')}</p>
+      </div>
+
+      {/* Round "new order" button, bottom right just above the navigation bar (like a chat bubble). */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-10 mx-auto flex w-full max-w-[30rem] justify-end px-4">
+        <Link
+          to="/admin/orders/new"
+          aria-label={t('admin.newOrder.title')}
+          className="pointer-events-auto grid size-14 place-items-center rounded-full bg-brand text-paper no-underline shadow-[0_10px_30px_rgba(15,26,20,0.28)]"
+        >
+          <Plus size={26} aria-hidden="true" />
+        </Link>
       </div>
     </section>
   )

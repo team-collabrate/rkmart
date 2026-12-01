@@ -255,7 +255,7 @@ export function NewOrderPage() {
       <div className="fixed bottom-[6.25rem] left-1/2 z-10 w-full max-w-[30rem] -translate-x-1/2 px-4">
         <button
           type="button"
-          className="btn flex h-14 w-full justify-between rounded-full px-5 text-base shadow-[0_8px_30px_rgba(15,26,20,0.18)]"
+          className="btn flex h-14 w-full justify-between rounded-full px-5 text-base shadow-[0_8px_30px_rgba(15,26,20,0.18)] disabled:bg-[color-mix(in_srgb,var(--color-brand)_55%,white)] disabled:opacity-100"
           disabled={!ready || place.isPending}
           aria-label={t('admin.newOrder.place')}
           onClick={() => {
