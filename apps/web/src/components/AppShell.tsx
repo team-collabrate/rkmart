@@ -4,6 +4,7 @@ import { NavLink, Outlet, useLocation } from 'react-router'
 import { NAV, startPath } from '../app/roles'
 import { useAuth } from '../features/auth/AuthProvider'
 import { BottomNav } from './BottomNav'
+import { BrandLogo } from './BrandLogo'
 import { LanguageSwitch } from './LanguageSwitch'
 import { OfflineBanner } from './OfflineBanner'
 import { RoleChip } from './RoleChip'
@@ -37,7 +38,7 @@ export function AppShell() {
               to={startPath(profile.role)}
               className="flex min-w-0 flex-1 items-center gap-2.5 no-underline"
             >
-              <img src="/logo.svg" alt="" width={36} height={36} className="rounded-2xl" />
+              <BrandLogo size={36} />
               <span className="min-w-0 leading-tight">
                 <span className="block truncate font-display text-base font-bold">
                   {t('app.name')}
