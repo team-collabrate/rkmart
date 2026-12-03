@@ -2,17 +2,17 @@ import { useTranslation } from 'react-i18next'
 import { useAuth } from '../features/auth/AuthProvider'
 import type { Language } from '../features/auth/types'
 
-const OPTIONS: Language[] = ['en', 'ta']
+const OPTIONS: Language[] = ['ta', 'en']
 
 /**
- * A two-way pill switch. Each side is one letter ("A" and "அ"), so it is exactly the same size in
+ * A two-way pill switch, Tamil on the left and English on the right. Each side is one letter ("அ" and "A"), so it is exactly the same size in
  * both languages and nothing around it moves. The chosen side is a filled green circle. The full
  * language name is the button's accessible label.
  */
 export function LanguageSwitch() {
   const { t, i18n } = useTranslation()
   const { changeLanguage } = useAuth()
-  const current: Language = i18n.language === 'ta' ? 'ta' : 'en'
+  const current: Language = i18n.language === 'en' ? 'en' : 'ta'
 
   return (
     <div

@@ -31,7 +31,7 @@ export const phoneToEmail = (phone) => `${phone}@rk.local`
 
 export async function createUser(
   admin,
-  { phone, password, fullName, role, shopId = null, language = 'en' },
+  { phone, password, fullName, role, shopId = null, language = 'ta' },
 ) {
   if (!/^[6-9][0-9]{9}$/.test(phone)) throw new Error(`Invalid phone: ${phone}`)
   if (!/^[0-9]{4}$/.test(password)) throw new Error('The PIN must be exactly 4 digits')

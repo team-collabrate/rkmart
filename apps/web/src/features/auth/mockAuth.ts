@@ -12,7 +12,7 @@ export const DEMO_USERS: Record<string, Profile> = {
     shopId: null,
     fullName: 'RK Owner (demo)',
     phone: '9000000001',
-    language: 'en',
+    language: 'ta',
   },
   '9200000001': {
     id: 'demo-dist',
@@ -20,7 +20,7 @@ export const DEMO_USERS: Record<string, Profile> = {
     shopId: null,
     fullName: 'Distributor One (demo)',
     phone: '9200000001',
-    language: 'en',
+    language: 'ta',
   },
   '9100000001': {
     id: 'demo-shop',
@@ -28,7 +28,7 @@ export const DEMO_USERS: Record<string, Profile> = {
     shopId: 's1',
     fullName: 'Murugan (demo)',
     phone: '9100000001',
-    language: 'en',
+    language: 'ta',
   },
 }
 

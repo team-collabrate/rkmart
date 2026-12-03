@@ -19,6 +19,6 @@ const id = await createUser(admin, {
   password: requireEnv('ADMIN_PIN'),
   fullName: process.env.ADMIN_NAME || 'Admin',
   role: 'admin',
-  language: process.env.ADMIN_LANGUAGE === 'ta' ? 'ta' : 'en',
+  language: process.env.ADMIN_LANGUAGE === 'en' ? 'en' : 'ta',
 })
 console.log(`Admin created (id ${id}). Sign in with the phone number and PIN.`)

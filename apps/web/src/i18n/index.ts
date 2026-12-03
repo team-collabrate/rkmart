@@ -12,12 +12,15 @@ import ta from './ta.json'
 export type Language = 'en' | 'ta'
 const STORAGE_KEY = 'rk.lang'
 
+/** Tamil first: it is what opens on a new phone, and what a signed-in user gets until they choose. */
+export const DEFAULT_LANGUAGE: Language = 'ta'
+
 function readStoredLanguage(): Language {
   try {
     const value = localStorage.getItem(STORAGE_KEY)
-    return value === 'ta' ? 'ta' : 'en'
+    return value === 'en' ? 'en' : DEFAULT_LANGUAGE
   } catch {
-    return 'en'
+    return DEFAULT_LANGUAGE
   }
 }
 

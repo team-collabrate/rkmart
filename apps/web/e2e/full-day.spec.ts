@@ -14,6 +14,11 @@ async function signIn(page: Page, phone: string, pin = PIN) {
   await page.getByLabel('Mobile number').fill(phone)
   await page.getByLabel('PIN').fill(pin)
   await page.getByRole('button', { name: 'Sign in' }).click()
+  if (pin === PIN) {
+    // The app opens in Tamil and a signed-in demo person is saved as Tamil; these stories read English.
+    await page.waitForURL((url) => !url.pathname.startsWith('/login'))
+    await page.getByRole('button', { name: 'English' }).click()
+  }
 }
 
 async function signOut(page: Page) {
@@ -22,6 +27,11 @@ async function signOut(page: Page) {
 }
 
 test.describe.configure({ mode: 'serial' })
+
+// Start the login page in English too (the app itself starts in Tamil).
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('rk.lang', 'en'))
+})
 
 test('login protects against guessing', async ({ page }) => {
   await page.goto('/login')
@@ -123,10 +133,10 @@ test('Tamil works end to end for a shop owner', async ({ page }) => {
   await page.getByLabel('மொபைல் எண்').fill(SHOP)
   await page.getByLabel('பின்').fill(PIN)
   await page.getByRole('button', { name: 'உள்நுழை' }).click()
-  // After sign in the person's own saved language applies; switch to Tamil and back.
-  await expect(page.getByText('items today')).toBeVisible()
-  await page.getByRole('button', { name: 'தமிழ்' }).click()
+  // After sign in the person's own saved language applies (Tamil); switch to English and back.
   await expect(page.getByText('பொருட்கள் இன்று')).toBeVisible()
   await page.getByRole('button', { name: 'English' }).click()
   await expect(page.getByText('items today')).toBeVisible()
+  await page.getByRole('button', { name: 'தமிழ்' }).click()
+  await expect(page.getByText('பொருட்கள் இன்று')).toBeVisible()
 })

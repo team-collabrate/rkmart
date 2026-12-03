@@ -50,15 +50,15 @@ describe('parseCreateUser', () => {
         fullName: 'Ravi',
         role: 'shop',
         shopId: SHOP,
-        language: 'en',
+        language: 'ta', // Tamil unless English is asked for
       },
     })
   })
 
-  it('accepts a distributor with no shop and Tamil language', () => {
-    const r = parseCreateUser({ ...base, role: 'distributor', shopId: undefined, language: 'ta' })
+  it('accepts a distributor with no shop and English language', () => {
+    const r = parseCreateUser({ ...base, role: 'distributor', shopId: undefined, language: 'en' })
     expect(r.ok && r.value.shopId).toBe(null)
-    expect(r.ok && r.value.language).toBe('ta')
+    expect(r.ok && r.value.language).toBe('en')
   })
 
   it('rejects bad input with a readable reason', () => {

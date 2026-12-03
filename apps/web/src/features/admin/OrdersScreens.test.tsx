@@ -111,7 +111,7 @@ describe('orders inbox', () => {
     await screen.findByText('Lakshmi Stores')
     await userEvent.click(screen.getByRole('button', { name: 'தமிழ்' }))
     expect(await screen.findByRole('heading', { name: 'ஆர்டர்கள்' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'புதுசு (3)' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'புதியது (3)' })).toBeInTheDocument()
   })
 })
 

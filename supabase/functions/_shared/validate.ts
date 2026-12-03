@@ -95,7 +95,7 @@ export function parseCreateUser(body: unknown): Parsed<CreateUserInput> {
     return { ok: false, error: 'Only shop owners are linked to a shop.' }
   }
 
-  const language: Language = o.language === 'ta' ? 'ta' : 'en'
+  const language: Language = o.language === 'en' ? 'en' : 'ta'
 
   return {
     ok: true,

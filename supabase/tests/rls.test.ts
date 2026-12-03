@@ -84,12 +84,13 @@ describe('shop owner (Shop A)', () => {
 
   it('can change their own language but not anyone else’s', async () => {
     await asUser(db, w.ownerA, async () => {
-      await db.query(`update public.profiles set language = 'ta' where id = $1`, [w.ownerA])
-      await db.query(`update public.profiles set language = 'ta' where id = $1`, [w.ownerB])
-      expect((await rows('select language from public.profiles'))[0].language).toBe('ta')
+      await db.query(`update public.profiles set language = 'en' where id = $1`, [w.ownerA])
+      await db.query(`update public.profiles set language = 'en' where id = $1`, [w.ownerB])
+      expect((await rows('select language from public.profiles'))[0].language).toBe('en')
     })
     await asUser(db, w.ownerB, async () => {
-      expect((await rows('select language from public.profiles'))[0].language).toBe('en')
+      // The default is Tamil, and A's attempt to change B did nothing.
+      expect((await rows('select language from public.profiles'))[0].language).toBe('ta')
     })
   })
 

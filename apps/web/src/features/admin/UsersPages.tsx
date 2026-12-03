@@ -86,7 +86,7 @@ export function NewUserForm() {
     password: '',
     role: 'shop' as UserRole,
     shopId: '',
-    language: 'en' as Language,
+    language: 'ta' as Language,
   })
   const [failure, setFailure] = useState<string | null>(null)
 
