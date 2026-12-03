@@ -18,6 +18,7 @@ import { emojiFor, TINT_BG, tintFor } from './itemVisual'
 import { QtyControl } from './QtyControl'
 import { useCatalog } from './queries'
 import { LogOut } from 'lucide-react'
+import { categoryName, unitName } from '../../lib/labels'
 
 // Built to stay still, like the admin pages: fixed row heights, one line per element, no animation.
 // Designed in Figma first ("Shop / Order v2").
@@ -137,7 +138,7 @@ export function OrderPage() {
                         : 'border-line bg-paper text-ink')
                     }
                   >
-                    {c === ALL ? t('shop.order.all') : c}
+                    {c === ALL ? t('shop.order.all') : categoryName(c, language)}
                   </button>
                 ))}
               </div>
@@ -150,7 +151,9 @@ export function OrderPage() {
                 {[...groups.entries()].map(([cat, list]) => (
                   <div key={cat}>
                     <div className="mb-2 flex h-6 items-center justify-between px-1">
-                      <h2 className="min-w-0 truncate text-lg leading-6">{cat}</h2>
+                      <h2 className="min-w-0 truncate text-lg leading-6">
+                        {categoryName(cat, language)}
+                      </h2>
                       <span className="text-sm font-semibold text-mute">{list.length}</span>
                     </div>
                     <ul className="divide-y divide-line overflow-hidden rounded-[1.75rem] border border-line bg-paper">
@@ -167,17 +170,17 @@ export function OrderPage() {
                               {emojiFor(item.nameEn, item.category)}
                             </span>
                             <div className="min-w-0 flex-1">
-                              <p className="h-6 truncate font-semibold leading-6">
+                              <p className="line-clamp-2 font-semibold leading-5 [overflow-wrap:anywhere]">
                                 {names.primary}
                               </p>
                               <p className="flex h-5 items-baseline gap-1 text-sm leading-5 text-mute">
                                 <span>₹{formatRupees(item.rate)}</span>
                                 <span className="truncate">
-                                  {t('shop.order.perUnit', { unit: item.unit })}
+                                  {t('shop.order.perUnit', { unit: unitName(item.unit, language) })}
                                 </span>
                               </p>
                             </div>
-                            <div className="w-[8.5rem] shrink-0">
+                            <div className="w-[7.5rem] shrink-0">
                               <QtyControl
                                 name={names.primary}
                                 qty={lines[item.id] ?? 0}

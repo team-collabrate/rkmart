@@ -1,6 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import {
-  CalendarDays,
   CircleCheck,
   CopyCheck,
   History,
@@ -30,6 +29,7 @@ import {
   rateDelta,
   type Draft,
 } from './rates'
+import { categoryName, unitName } from '../../lib/labels'
 
 // Built to stay still: fixed heights, one line per element, no animation, grey placeholder rows
 // while loading. Sentences are kept as screen-reader text; sighted people get numbers and icons.
@@ -45,9 +45,8 @@ function RatesFrame({ children }: { children: ReactNode }) {
       <div className="rounded-b-[2rem] bg-paper px-5 pb-5 pt-5">
         <TopBar />
         <div className="flex h-10 items-center justify-between gap-3">
-          <h1 className="min-w-0 truncate text-[2rem] leading-10">{t('admin.rates.title')}</h1>
-          <span className="flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-page px-3 text-sm font-semibold">
-            <CalendarDays size={16} aria-hidden="true" />
+          <h1 className="min-w-0 flex-1 truncate text-2xl leading-10">{t('admin.rates.title')}</h1>
+          <span className="flex h-9 shrink-0 items-center rounded-full bg-page px-3 text-sm font-semibold">
             {formatDay(todayISO(), language)}
           </span>
         </div>
@@ -256,7 +255,7 @@ function RatesEditor({
                 aria-hidden="true"
                 className={`size-2.5 rounded-full ${TINT_BG[tintFor(category)]} ring-1 ring-black/10`}
               />
-              <span className="truncate">{category}</span>
+              <span className="truncate">{categoryName(category, language)}</span>
             </h2>
             <ul className="divide-y divide-line overflow-hidden rounded-[1.75rem] border border-line bg-paper">
               {items.map((item) => {
@@ -280,7 +279,7 @@ function RatesEditor({
                     <div className="min-w-0 flex-1">
                       <p className="h-6 truncate font-semibold leading-6">{names.primary}</p>
                       <p className="flex h-5 items-center gap-1 text-sm leading-5 text-mute">
-                        <span className="shrink-0">{item.unit}</span>
+                        <span className="shrink-0">{unitName(item.unit, language)}</span>
                         {before !== undefined && (
                           <>
                             <span aria-hidden="true">·</span>

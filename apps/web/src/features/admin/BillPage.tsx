@@ -29,6 +29,7 @@ import type { Language } from '../auth/types'
 import { formatQty } from '../shop/cart'
 import { OrderStatusPill } from '../shop/OrderStatusPill'
 import { errorText, useOrderDetail, useSettings } from './queries'
+import { unitName } from '../../lib/labels'
 
 const BACK =
   'grid size-11 place-items-center rounded-full bg-paper shadow-[0_1px_2px_rgba(15,26,20,0.08)]'
@@ -134,7 +135,10 @@ function BillView({
     onError: (e) => setError(errorText(t, e)),
   })
 
-  const intra = invoice.igstTotal === 0 && invoice.cgstTotal + invoice.sgstTotal > 0
+  // Same state: CGST and SGST, even when every line is 0% (the PDF does the same).
+  const intra =
+    invoice.igstTotal === 0 &&
+    (invoice.cgstTotal + invoice.sgstTotal > 0 || invoice.shopStateCode === company.stateCode)
   const money = (n: number) => `₹${formatINR(n)}`
 
   return (
@@ -153,10 +157,12 @@ function BillView({
           className="mb-4 flex items-center gap-3 rounded-3xl bg-amber-soft p-4 text-amber no-underline"
         >
           <TriangleAlert size={22} aria-hidden="true" className="shrink-0" />
-          <span className="flex-1 text-sm font-medium">{t('admin.bill.missingGstin')}</span>
-          <span className="inline-flex items-center gap-1 text-sm font-semibold">
-            {t('admin.bill.openSettings')}
-            <ArrowRight size={16} aria-hidden="true" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-medium">{t('admin.bill.missingGstin')}</span>
+            <span className="mt-1 inline-flex items-center gap-1 text-sm font-semibold">
+              {t('admin.bill.openSettings')}
+              <ArrowRight size={16} aria-hidden="true" />
+            </span>
           </span>
         </Link>
       )}
@@ -174,11 +180,13 @@ function BillView({
               <h2 className="truncate font-display text-xl font-bold">{company.companyName}</h2>
               {company.tagline && <p className="truncate text-sm text-mute">{company.tagline}</p>}
             </div>
+          </header>
+          <p className="mb-3">
             <span className="inline-flex items-center gap-1 rounded-full bg-brand-soft px-2.5 py-1 text-[0.6875rem] font-bold text-brand-dark">
               <BadgeCheck size={14} aria-hidden="true" />
               {t('admin.bill.taxInvoice')}
             </span>
-          </header>
+          </p>
           {(company.address || company.phone || company.gstin) && (
             <p className="mb-4 text-xs text-mute">
               {[
@@ -213,7 +221,7 @@ function BillView({
                 <li key={l.lineNo} className="flex items-start gap-3 py-3">
                   <span className="grid min-w-14 place-items-center rounded-xl bg-page px-2 py-1.5 text-center text-xs font-bold leading-tight">
                     {formatQty(l.qty)}
-                    <span className="font-medium text-mute">{l.unit}</span>
+                    <span className="font-medium text-mute">{unitName(l.unit, language)}</span>
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold">{names.primary}</p>
@@ -267,11 +275,11 @@ function BillView({
               </div>
             </div>
             <div className="relative mt-3 flex items-center justify-between gap-3 border-t border-white/25 pt-3">
-              <span className="flex items-center gap-2 font-semibold">
-                <Wallet size={22} aria-hidden="true" />
-                {t('admin.bill.totalDue')}
+              <span className="flex min-w-0 items-center gap-2 font-semibold">
+                <Wallet size={22} aria-hidden="true" className="shrink-0" />
+                <span className="truncate">{t('admin.bill.totalDue')}</span>
               </span>
-              <span className="font-display text-[1.75rem] font-bold">
+              <span className="shrink-0 font-display text-[1.75rem] font-bold">
                 {money(invoice.totalDue)}
               </span>
             </div>

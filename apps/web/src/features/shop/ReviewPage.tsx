@@ -16,6 +16,7 @@ import { emojiFor, TINT_BG, tintFor } from './itemVisual'
 import { QtyControl } from './QtyControl'
 import { shopKeys, useCatalog } from './queries'
 import { PhonePage, SkeletonRows } from '../../components/PhonePage'
+import { unitName } from '../../lib/labels'
 
 // Designed in Figma first ("Shop / Review"). Fixed row heights, one line per element, no animation.
 
@@ -118,17 +119,19 @@ export function ReviewPage() {
                   {emojiFor(item.nameEn, item.category)}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="h-6 truncate font-semibold leading-6">{names.primary}</p>
+                  <p className="line-clamp-2 font-semibold leading-5 [overflow-wrap:anywhere]">
+                    {names.primary}
+                  </p>
                   <p className="flex h-5 items-baseline gap-1 text-sm leading-5">
                     <span className="shrink-0 font-bold text-brand-dark">
                       ₹{formatRupees(lineTotal)}
                     </span>
                     <span className="truncate text-mute">
-                      · ₹{formatRupees(item.rate)}/{item.unit}
+                      · ₹{formatRupees(item.rate)}/{unitName(item.unit, language)}
                     </span>
                   </p>
                 </div>
-                <div className="w-[8.5rem] shrink-0">
+                <div className="w-[7.5rem] shrink-0">
                   <QtyControl
                     name={names.primary}
                     qty={lines[id]}

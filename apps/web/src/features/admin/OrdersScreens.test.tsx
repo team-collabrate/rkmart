@@ -225,6 +225,24 @@ describe('bill', () => {
     expect(screen.queryByText('CGST')).not.toBeInTheDocument()
   })
 
+  it('shows CGST and SGST, not IGST, for a same-state shop when every item is 0% GST', async () => {
+    const state = createMockState({ seedDemo: true })
+    for (const p of state.products) p.gstRate = 0
+    render(
+      <MemoryRouter initialEntries={['/admin/orders/o3']}>
+        <AuthProvider service={adminSession}>
+          <ApiProvider api={createMockAdminApi({ state })} client={makeQueryClient()}>
+            <App />
+          </ApiProvider>
+        </AuthProvider>
+      </MemoryRouter>,
+    )
+    await userEvent.click(await screen.findByRole('button', { name: 'Generate bill' }))
+    expect(await screen.findByText('CGST')).toBeInTheDocument()
+    expect(screen.getByText('SGST')).toBeInTheDocument()
+    expect(screen.queryByText('IGST')).not.toBeInTheDocument()
+  })
+
   it('needs a reason, then cancels and sends the order back to New', async () => {
     const state = renderAt('/admin/orders/o2/bill')
     await userEvent.click(await screen.findByRole('button', { name: 'Cancel this bill' }))

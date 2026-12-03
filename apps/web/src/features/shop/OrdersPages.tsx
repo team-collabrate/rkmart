@@ -13,6 +13,7 @@ import { OrderStatusPill } from './OrderStatusPill'
 import { useMyOrders, useOrder } from './queries'
 import { PhonePage, SkeletonRows } from '../../components/PhonePage'
 import { useRepeatOrder } from './useRepeatOrder'
+import { unitName } from '../../lib/labels'
 
 // Designed in Figma first ("Shop / My orders", "Shop / Order detail"). Fixed row heights, one line
 // per element, no animation.
@@ -126,7 +127,7 @@ export function OrderDetailPage() {
                 <p className="h-5 truncate text-sm leading-5 text-mute">
                   {t('shop.orders.line', {
                     qty: formatQty(line.qty),
-                    unit: line.unit,
+                    unit: unitName(line.unit, language),
                     rate: formatRupees(line.rate),
                   })}
                 </p>

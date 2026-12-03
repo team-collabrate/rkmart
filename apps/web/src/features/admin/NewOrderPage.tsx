@@ -21,6 +21,7 @@ import { cartCount } from '../shop/cart'
 import { emojiFor, TINT_BG, tintFor } from '../shop/itemVisual'
 import { QtyControl } from '../shop/QtyControl'
 import { errorText, useProducts, useRates, useShops } from './queries'
+import { unitName } from '../../lib/labels'
 
 // Built to stay still, like the other admin pages: fixed heights, one line per element, no animation.
 
@@ -213,12 +214,14 @@ export function NewOrderPage() {
                       {emojiFor(item.nameEn, item.category)}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="h-6 truncate font-semibold leading-6">{names.primary}</p>
+                      <p className="line-clamp-2 font-semibold leading-5 [overflow-wrap:anywhere]">
+                        {names.primary}
+                      </p>
                       <p className="h-5 truncate text-sm leading-5 text-mute">
-                        ₹{formatRupees(rateMap[item.id])}/{item.unit}
+                        ₹{formatRupees(rateMap[item.id])}/{unitName(item.unit, language)}
                       </p>
                     </div>
-                    <div className="w-[8.5rem] shrink-0">
+                    <div className="w-[7.5rem] shrink-0">
                       <QtyControl
                         name={names.primary}
                         qty={lines[item.id] ?? 0}

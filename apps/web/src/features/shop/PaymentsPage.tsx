@@ -40,7 +40,7 @@ export function ShopPaymentsPage() {
   return (
     <PhonePage title={t('shop.payments.title')}>
       <div
-        className={`h-[8.25rem] rounded-[1.75rem] p-5 ${owes ? 'bg-amber-soft text-amber' : 'bg-brand-soft text-brand-dark'}`}
+        className={`min-h-[8.25rem] rounded-[1.75rem] p-5 ${owes ? 'bg-amber-soft text-amber' : 'bg-brand-soft text-brand-dark'}`}
       >
         {/* The full sentences stay for screen readers. */}
         {owes ? (
@@ -76,7 +76,7 @@ export function ShopPaymentsPage() {
           {t('shop.payments.billed')} ₹{formatRupees(s.invoiced)} · {t('shop.payments.paid')} ₹
           {formatRupees(s.paid)}
         </p>
-        <p className="h-5 truncate text-sm leading-5 opacity-90">{t('shop.payments.howToPay')}</p>
+        <p className="mt-1 text-sm leading-5 opacity-90">{t('shop.payments.howToPay')}</p>
       </div>
 
       <div>

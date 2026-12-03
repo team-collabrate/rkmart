@@ -34,6 +34,7 @@ import { emojiFor } from '../shop/itemVisual'
 import { OrderStatusPill } from '../shop/OrderStatusPill'
 import { MarkDeliveredPanel } from '../delivery/MarkDeliveredPanel'
 import { errorText, useOrderDetail } from './queries'
+import { unitName } from '../../lib/labels'
 
 type Notice = { kind: 'success' | 'error'; text: string } | null
 
@@ -244,7 +245,7 @@ function OrderEditor({
                   )}
                   <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs font-semibold">
                     <span className="rounded-full bg-page px-2 py-0.5">
-                      ₹{formatRupees(line.rate)}/{line.unit}
+                      ₹{formatRupees(line.rate)}/{unitName(line.unit, language)}
                     </span>
                     <span className="rounded-full bg-page px-2 py-0.5">{line.gstRate}%</span>
                   </p>
@@ -283,7 +284,7 @@ function OrderEditor({
                       <QuantityCapsule
                         inputId={inputId}
                         value={qty[line.productId] ?? ''}
-                        unit={line.unit}
+                        unit={unitName(line.unit, language)}
                         invalid={bad}
                         canDecrease={(value ?? 0) > 1}
                         describedBy={bad ? `${inputId}-error` : undefined}
@@ -311,7 +312,7 @@ function OrderEditor({
                 </div>
               ) : (
                 <p className="mt-2 text-sm font-medium text-mute">
-                  {formatQty(line.qty)} {line.unit}
+                  {formatQty(line.qty)} {unitName(line.unit, language)}
                 </p>
               )}
               {bad && (

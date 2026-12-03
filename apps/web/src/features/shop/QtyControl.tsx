@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { formatQty, parseQty, stepQty } from './cart'
 
 const STEP_BUTTON =
-  'grid size-11 shrink-0 place-items-center rounded-2xl border-2 border-brand bg-brand font-bold text-paper'
+  'grid size-10 shrink-0 place-items-center rounded-2xl border-2 border-brand bg-brand font-bold text-paper'
 
 /**
  * "Add" when nothing is chosen, otherwise a minus button, a number box and a plus button.
@@ -45,7 +45,7 @@ export function QtyControl({
           onChange(stepQty(qty, -1))
         }}
       >
-        <Minus size={18} aria-hidden="true" />
+        <Minus size={16} aria-hidden="true" />
       </button>
       <input
         inputMode="decimal"
@@ -77,7 +77,7 @@ export function QtyControl({
           onChange(stepQty(qty, 1))
         }}
       >
-        <Plus size={18} aria-hidden="true" />
+        <Plus size={16} aria-hidden="true" />
       </button>
     </div>
   )

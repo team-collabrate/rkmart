@@ -25,7 +25,7 @@
     "increase": "{{name}} ஒன்று கூட்டு",
     "decrease": "{{name}} ஒன்று குறை",
     "quantity": "{{name}} அளவு",
-    "perUnit": "{{unit}}-க்கு",
+    "perUnit": "/ {{unit}}",
     "cartItems_one": "{{count}} பொருள்",
     "cartItems_other": "{{count}} பொருட்கள்",
     "review": "ஆர்டரை பார்",
@@ -35,7 +35,7 @@
     "reviewShort": "பார்"
   },
   "review": {
-    "title": "ஆர்டரை சரிபாருங்கள்",
+    "title": "உங்கள் ஆர்டர்",
     "empty": "உங்கள் கார்ட் காலியாக உள்ளது.",
     "addItems": "பொருட்களை சேர்",
     "note": "RK-க்கு குறிப்பு (விருப்பம்)",
