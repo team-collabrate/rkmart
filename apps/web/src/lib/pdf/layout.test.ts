@@ -40,6 +40,15 @@ function bill(no: number, lineCount: number, extra: Partial<Bill> = {}): Bill {
   }
 }
 
+describe('payment terms', () => {
+  it('prints the 15-day payment line, in English and Tamil, on every bill', () => {
+    const text = JSON.stringify(buildDailyBillsDoc(company, [bill(1, 2), bill(2, 2)]))
+    const count = (s: string) => text.split(s).length - 1
+    expect(count('Payment is due within 15 days')).toBe(2)
+    expect(count('நாட்களுக்குள் பணம் செலுத்த வேண்டும்')).toBe(2)
+  })
+})
+
 describe('what fits on half an A4 page', () => {
   it('fits nine lines, not ten (measured on real renders)', () => {
     expect(fitsHalfPage(bill(1, 9))).toBe(true)

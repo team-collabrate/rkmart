@@ -10,7 +10,7 @@ export const HALF_H = 421
 export const BILL_TOP_PAD = 22
 
 // Heights measured from real renders (see docs/stage-6-day-pdf.md). Kept slightly high on purpose.
-const FIXED_HEIGHT = 246 // everything on a bill except the item rows (measured about 236, plus a safety margin)
+const FIXED_HEIGHT = 256 // everything on a bill except the item rows (measured about 250 with the payment-terms line, plus a safety margin)
 const ROW_HEIGHT = 14 // one single-line item row
 export const PAGE_BOTTOM_PAD = 14 // about 5 mm: printers cannot print closer to the edge
 

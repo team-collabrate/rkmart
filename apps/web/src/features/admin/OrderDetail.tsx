@@ -156,7 +156,7 @@ function OrderEditor({
 
   return (
     <section className="-mx-4 -mb-28 -mt-2 min-h-[calc(100dvh-4rem)] bg-page px-4 pb-52 pt-4">
-      <div className="mb-4 flex items-center justify-between">
+      <div className="sticky top-0 z-20 -mx-4 mb-4 flex items-center justify-between bg-page px-4 py-2">
         <Link
           to="/admin/orders"
           aria-label={t('admin.common.back')}

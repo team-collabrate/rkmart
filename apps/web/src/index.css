@@ -98,13 +98,24 @@
 }
 
 @layer base {
+  /*
+   * A static app frame: the page itself never scrolls or bounces. Only the app column (#root) scrolls,
+   * and the headers inside it stay pinned, so it feels like an installed app, not a web page.
+   */
   html,
   body {
     height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
   }
   /* The app is built for phones. On a bigger screen it stays one phone-width column in the middle. */
   #root {
-    min-height: 100%;
+    height: 100%;
+    height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
     max-width: 30rem;
     margin: 0 auto;
     background: var(--color-paper);

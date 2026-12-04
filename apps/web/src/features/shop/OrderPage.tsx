@@ -67,7 +67,7 @@ export function OrderPage() {
 
   return (
     <section className="-mx-4 -mb-28 -mt-2 min-h-[calc(100dvh-4rem)] bg-page pb-40">
-      <div className="rounded-b-[2rem] bg-paper px-5 pb-5 pt-5">
+      <div className="sticky top-0 z-20 rounded-b-[2rem] bg-paper shadow-[0_8px_16px_-12px_rgba(15,26,20,0.25)] px-5 pb-5 pt-5">
         <div className="mb-4 flex h-11 items-center justify-between gap-3">
           <BrandLogo size={44} />
           <div className="flex items-center gap-2">

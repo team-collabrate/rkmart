@@ -29,6 +29,7 @@ import type { Language } from '../auth/types'
 import { formatQty } from '../shop/cart'
 import { OrderStatusPill } from '../shop/OrderStatusPill'
 import { errorText, useOrderDetail, useSettings } from './queries'
+import { PAYMENT_TERMS } from '../../lib/billTerms'
 import { unitName } from '../../lib/labels'
 
 const BACK =
@@ -143,7 +144,7 @@ function BillView({
 
   return (
     <section className="-mx-4 -mb-28 -mt-2 min-h-[calc(100dvh-4rem)] bg-page px-4 pb-32 pt-4">
-      <div className="mb-3 flex items-center justify-between">
+      <div className="sticky top-0 z-20 -mx-4 mb-3 -mt-4 flex items-center justify-between bg-page px-4 pb-2 pt-4">
         <Link to={`/admin/orders/${orderId}`} aria-label={t('admin.common.back')} className={BACK}>
           <ChevronLeft size={22} aria-hidden="true" />
         </Link>
@@ -288,6 +289,11 @@ function BillView({
           <p className="flex items-start gap-2 text-xs font-medium text-mute">
             <PenLine size={14} aria-hidden="true" className="mt-0.5 shrink-0" />
             <span>{amountInWords(invoice.grandTotal)}</span>
+          </p>
+          <p className="mt-3 text-center text-sm font-semibold">
+            {PAYMENT_TERMS.en}
+            <br />
+            {PAYMENT_TERMS.ta}
           </p>
           {company.bankDetails && (
             <p className="mt-3 flex items-start gap-2 whitespace-pre-line text-xs text-mute">

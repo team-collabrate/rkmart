@@ -129,7 +129,7 @@ describe('delivered', () => {
     expect(english.url).toBe('/shop/payments')
 
     const tamil = (await alertsFor(ownerA2, 'delivery.done'))[0]
-    expect(tamil.title).toBe('ஆர்டர் டெலிவரி ஆச்சு')
+    expect(tamil.title).toBe('ஆர்டர் டெலிவரி ஆனது')
     expect(tamil.body).toContain('கட்ட வேண்டியது')
 
     // The other shop is not told.
@@ -166,7 +166,7 @@ describe('payment received', () => {
     const alert = (await alertsFor(ownerA, 'payment.received')).at(-1)!
     expect(alert.title).toBe('Payment received')
     expect(alert.body).toMatch(/^RK received ₹100\. Still due: ₹\d+\.$/)
-    expect((await alertsFor(ownerA2, 'payment.received')).at(-1)!.title).toBe('பணம் கிடைச்சது')
+    expect((await alertsFor(ownerA2, 'payment.received')).at(-1)!.title).toBe('பணம் பெறப்பட்டது')
   })
 })
 

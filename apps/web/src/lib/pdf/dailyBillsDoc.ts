@@ -1,4 +1,5 @@
 import type { Content, ContentText, TDocumentDefinitions } from 'pdfmake/interfaces'
+import { PAYMENT_TERMS } from '../billTerms'
 import { formatINR } from '../money'
 import { BILL_TOP_PAD, HALF_H, PAGE_BOTTOM_PAD, planPages } from './layout'
 import { splitScripts, type PdfFont } from './runs'
@@ -230,8 +231,15 @@ export function billBlock(company: Company, bill: Bill): Content {
           },
         ],
       },
+      // One line on every bill: how long the shop has to pay, in English and Tamil.
+      rich(`${PAYMENT_TERMS.en}  ${PAYMENT_TERMS.ta}`, {
+        fontSize: 8,
+        bold: true,
+        alignment: 'center',
+        margin: [0, 6, 0, 0],
+      }),
       {
-        margin: [0, 14, 0, 0],
+        margin: [0, 12, 0, 0],
         unbreakable: true,
         columns: [
           { width: 150, stack: [line(150), rich("Receiver's signature", { fontSize: 7.5 })] },

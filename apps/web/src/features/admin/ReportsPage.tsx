@@ -118,7 +118,7 @@ export function ReportsPage() {
 
   return (
     <section className="-mx-4 -mb-28 -mt-2 min-h-[calc(100dvh-4rem)] bg-page pb-32">
-      <div className="rounded-b-[2rem] bg-paper px-5 pb-5 pt-5">
+      <div className="sticky top-0 z-20 rounded-b-[2rem] bg-paper shadow-[0_8px_16px_-12px_rgba(15,26,20,0.25)] px-5 pb-5 pt-5">
         <TopBar />
         <PageHeader title={t('admin.reports.title')} backTo="/admin/more" />
         <div
